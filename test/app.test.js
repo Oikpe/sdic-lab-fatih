@@ -70,9 +70,9 @@ test('POST /posts rejects malformed JSON with a valid token', async () => {
 });
 
 test('POST /posts rejects a very long title that exceeds the 100 KiB body limit', async () => {
-  // The limit applies to the entire JSON body, including the title field and quotes.
-  const overhead = Buffer.byteLength(JSON.stringify({ title: '' }));
-  const title = 'a'.repeat(100 * 1024 + 1 - overhead);
+  const maxBodyBytes = 100 * 1024;
+  const emptyPostBytes = Buffer.byteLength(JSON.stringify({ title: '' }));
+  const title = 'a'.repeat(maxBodyBytes - emptyPostBytes + 1);
   const res = await createPost({ title }, `Bearer ${TOKEN}`);
   assert.equal(res.status, 400);
   assert.deepEqual(await res.json(), { error: 'invalid JSON body' });
