@@ -97,8 +97,8 @@ jobs:
           ACTOR: ${{ github.actor }}
         run: |
           IMAGE_REPO="${GITHUB_REPOSITORY,,}"
-IMAGE_REPO="${IMAGE_REPO%.}"
-IMAGE="ghcr.io/$IMAGE_REPO"
+          IMAGE_REPO="${IMAGE_REPO%.}"
+          IMAGE="ghcr.io/$IMAGE_REPO"
           TAG="$IMAGE:sha-${GITHUB_SHA::7}"
           echo "$REGISTRY_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
           docker tag blog-api:ci "$TAG"
