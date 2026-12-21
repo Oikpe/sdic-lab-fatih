@@ -1,1 +1,1 @@
-API_KEY="DUMMY-ONLY-NOT-A-REAL-KEY"
+CI lab - the dummy value was removed in commit 2.
